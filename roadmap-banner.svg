@@ -1,0 +1,60 @@
+<svg viewBox="0 0 1200 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="pathGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="50%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="300" fill="url(#bg)"/>
+
+  <!-- faint grid texture -->
+  <g stroke="#1E293B" stroke-width="1">
+    <line x1="0" y1="60" x2="1200" y2="60"/>
+    <line x1="0" y1="240" x2="1200" y2="240"/>
+  </g>
+
+  <!-- winding roadmap path -->
+  <path d="M 40 220 C 180 220, 180 120, 320 120 S 460 220, 600 220 S 740 120, 880 120 S 1020 220, 1160 220"
+        fill="none" stroke="url(#pathGrad)" stroke-width="4" stroke-linecap="round" filter="url(#glow)"/>
+
+  <!-- nodes along the path -->
+  <g font-family="Consolas, 'Courier New', monospace" font-size="15" fill="#E6EDF3">
+    <circle cx="40" cy="220" r="7" fill="#2DD4BF"/>
+    <text x="40" y="255" text-anchor="middle" fill="#8B949E">HTML/CSS</text>
+
+    <circle cx="320" cy="120" r="7" fill="#38BDF8"/>
+    <text x="320" y="100" text-anchor="middle" fill="#8B949E">JavaScript</text>
+
+    <circle cx="600" cy="220" r="7" fill="#38BDF8"/>
+    <text x="600" y="255" text-anchor="middle" fill="#8B949E">React + TS</text>
+
+    <circle cx="880" cy="120" r="7" fill="#F59E0B"/>
+    <text x="880" y="100" text-anchor="middle" fill="#8B949E">Node + Cloud</text>
+
+    <circle cx="1160" cy="220" r="8" fill="#F59E0B" filter="url(#glow)"/>
+    <text x="1120" y="255" text-anchor="middle" fill="#8B949E">Job Ready</text>
+  </g>
+
+  <!-- title block -->
+  <text x="600" y="52" text-anchor="middle" font-family="Consolas, 'Courier New', monospace"
+        font-size="34" font-weight="bold" fill="#F1F5F9" letter-spacing="1">
+    &lt;/&gt; The Complete Full Stack Developer Roadmap
+  </text>
+  <text x="600" y="78" text-anchor="middle" font-family="Consolas, 'Courier New', monospace"
+        font-size="15" fill="#94A3B8">
+    HTML/CSS → JavaScript → React/TS → Node → Cloud → AI Tools — zero to job-ready
+  </text>
+</svg>
